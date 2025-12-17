@@ -1,0 +1,25 @@
+# Включение обработки ошибок
+php_flag display_errors On
+php_value error_reporting E_ALL
+
+# Кодировка по умолчанию
+AddDefaultCharset UTF-8
+
+# Защита от прямого доступа к конфигурационным файлам
+<FilesMatch "^(config\.php|database\.sql)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Включение mod_rewrite (если нужно)
+RewriteEngine On
+
+# Редирект на index.php если файл не существует
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/api/
+RewriteRule ^(.*)$ index.php [L,QSA]
+
+
+
+
